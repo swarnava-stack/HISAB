@@ -386,11 +386,11 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
 
 /* ===== Sales-Invoice / Balance-Sheet data filter bar ===== */
 .sx .si-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:1px solid var(--x-border);border-radius:12px;padding:7px 8px;margin-bottom:8px;box-shadow:var(--x-shadow);}
-.sx .si-search{position:relative;flex:0 1 210px;min-width:150px;}
+.sx .si-search{position:relative;flex:0 1 190px;min-width:150px;}
 .sx .si-search>i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--x-navy);pointer-events:none;}
 .sx .si-search input{width:100%;height:32px;border:1px solid var(--x-border);border-radius:9px;background:#fff;padding:0 10px 0 30px;font:500 12px 'Plus Jakarta Sans',sans-serif;color:var(--x-navy);}
 .sx .si-search input:focus{outline:none;border-color:var(--x-purple);box-shadow:0 0 0 3px rgba(106,53,196,.12);}
-.sx .si-sel{position:relative;flex:0 1 160px;min-width:110px;max-width:160px;}
+.sx .si-sel{position:relative;flex:0 1 140px;min-width:110px;max-width:140px;}
 .sx .si-sel select{width:100%;height:32px;border:1px solid var(--x-border);border-radius:9px;background:#fff;padding:0 26px 0 10px;font:700 12px 'Plus Jakarta Sans',sans-serif;color:var(--x-navy);appearance:none;-webkit-appearance:none;cursor:pointer;}
 .sx .si-sel>i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--x-muted);pointer-events:none;}
 .sx .si-sel select:focus{outline:none;border-color:var(--x-purple);box-shadow:0 0 0 3px rgba(106,53,196,.12);}
@@ -402,7 +402,8 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
 .sx .si-tp-btn:hover{border-color:var(--x-purple);color:var(--x-purple);}
 .sx .si-cols-btn{border:none;padding:0 12px;color:#fff;background:linear-gradient(135deg,#7a49d6,#5427a8);box-shadow:0 5px 12px rgba(91,47,179,.28);}
 .sx .si-cols-btn:hover{filter:brightness(1.07);}
-.sx .si-spacer{flex:1 1 0;min-width:0;}
+.sx .si-break{flex:0 0 100%;height:0;}
+.sx .si-spacer{flex:1 1 auto;}
 .sx .si-btn{height:32px;border-radius:9px;padding:0 13px;font:700 12px 'Plus Jakarta Sans',sans-serif;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer;}
 .sx .si-btn.imp{border:none;color:#fff;background:linear-gradient(135deg,#7442cf,#4e2399);box-shadow:0 5px 12px rgba(91,47,179,.28);}
 .sx .si-btn.imp:hover{filter:brightness(1.07);}
@@ -453,22 +454,6 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
   .sx .si-btn{flex:1;justify-content:center;padding:0 10px;}
   .sx .si-pop{left:auto;right:0;}
 }
-/* Keep every toolbar control on one line on desktop/tablet widths. */
-@media(min-width:769px){
-  .sx .si-bar{flex-wrap:nowrap;}
-}
-@media(min-width:769px) and (max-width:1100px){
-  .sx .si-bar{gap:5px;padding:6px;}
-  .sx .si-bar>*{min-width:0;}
-  .sx .si-search{flex:0 1 210px;min-width:85px;}
-  .sx .si-sel{flex:0 1 160px;min-width:65px;max-width:none;}
-  .sx .si-rel,.sx .si-cols-btn,.sx .si-btn{flex-shrink:0;}
-  .sx .si-sel select{font-size:11px;padding:0 20px 0 8px;}
-  .sx .si-sel>i{right:7px;font-size:8px;}
-  .sx .si-tp-btn{padding:0 8px;font-size:11px;gap:6px;}
-  .sx .si-cols-btn{padding:0 9px;font-size:11px;gap:6px;}
-  .sx .si-btn{padding:0 9px;font-size:11px;gap:6px;}
-}
 @media print{
   .modal-backdrop-custom,.sx .si-pop,.sx .si-bar{display:none!important;}
 }
@@ -508,19 +493,19 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
         </div>
 
         <div class="si-sel">
-          <select id="svStat" aria-label="Expiry status">
-            <option value="">All Status</option>
-            <option value="Expired">Expired</option>
-            <option value="Expiring soon">Expiring soon</option>
-            <option value="Fresh">Fresh</option>
+          <select id="svItem" aria-label="Select item">
+            <option value="">All Items</option>
+            <?php foreach($names as $nm): ?><option value="<?php echo htmlspecialchars($nm); ?>"><?php echo htmlspecialchars($nm); ?></option><?php endforeach; ?>
           </select>
           <i class="fa-solid fa-chevron-down"></i>
         </div>
 
         <div class="si-sel">
-          <select id="svItem" aria-label="Select item">
-            <option value="">All Items</option>
-            <?php foreach($names as $nm): ?><option value="<?php echo htmlspecialchars($nm); ?>"><?php echo htmlspecialchars($nm); ?></option><?php endforeach; ?>
+          <select id="svStat" aria-label="Expiry status">
+            <option value="">All Status</option>
+            <option value="Expired">Expired</option>
+            <option value="Expiring soon">Expiring soon</option>
+            <option value="Fresh">Fresh</option>
           </select>
           <i class="fa-solid fa-chevron-down"></i>
         </div>
@@ -544,10 +529,10 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
           </div>
         </div>
 
-        <button type="button" class="si-cols-btn" id="svCols"><i class="fa-solid fa-table-columns"></i> Columns</button>
-
+        <div class="si-break"></div>
         <div class="si-spacer"></div>
 
+        <button type="button" class="si-cols-btn" id="svCols"><i class="fa-solid fa-table-columns"></i> Columns</button>
         <button type="button" class="si-btn imp" id="openExcelImportModal">Excel Import <i class="fa-solid fa-file-excel"></i></button>
         <button type="button" class="si-btn exp" id="openExportModal">Export <i class="fa-solid fa-download"></i></button>
       </div>

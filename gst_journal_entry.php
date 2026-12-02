@@ -571,7 +571,7 @@ table[class$="-table"] tbody td{padding:8px 12px;font-size:12.5px;}
  .sx .ap-right{flex-wrap:wrap;}.sx .ap-date{flex:1 1 110px;min-width:0;}
 }
 .sx .hk-hero{gap:10px;margin:0 0 10px;padding-top:4px;}
-.sx .hk-back{width:32px;height:32px;border-radius:9px;border:1px solid var(--si-border);color:#6b6890;font-size:12px;}
+.sx .hk-back{width:32px;height:32px;border-radius:9px;border:1px solid #e8e4f5;color:#6b6890;font-size:12px;}
 .sx .hk-back:hover{border-color:#6a35c4;color:#6a35c4;background:#f4effd;}
 .sx .hk-hero h1{font-size:16px;font-weight:800;color:#1b1f4f;}
 .sx .hk-hero p{font-size:10px;font-weight:600;color:#6e7399;margin-top:2px;}
@@ -600,6 +600,9 @@ table[class$="-table"] tbody td{padding:8px 12px;font-size:12.5px;}
 .sx .ap-go,.sx .ap-go:hover{background:linear-gradient(135deg,#12c68c,#0a9f68);box-shadow:0 5px 12px rgba(14,166,107,.28);color:#fff;}
 .sx .ap-go:hover{filter:brightness(1.07);}
 .sx .ap-search-wrap i{color:#0a9f68;}
+.sx .hk-ic{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#c4f2e3,#e9fbf4);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(14,166,107,.15);}
+.sx .hk-ic i{font-size:16px;color:#13a870;}
+@media(max-width:768px){.sx .hk-ic{width:34px;height:34px;}}
 </style>
 </head>
 <body>
@@ -1254,6 +1257,7 @@ renderTable();
       hero.className = 'hk-hero';
       hero.innerHTML =
         '<button type="button" class="hk-back" title="Back" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></button>' +
+        '<span class="hk-ic"><i class="fa-solid fa-file-invoice-dollar"></i></span>' +
         '<div><h1></h1><p></p></div>' +
         '<button type="button" class="hk-star" title="Favourite" aria-label="Favourite"><i class="fa-regular fa-star"></i></button>';
       hero.querySelector('h1').textContent = title;
