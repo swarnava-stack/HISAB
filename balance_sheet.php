@@ -796,6 +796,27 @@ table[class$="-table"] tbody td{padding:8px 12px;font-size:12.5px;}
   .modal-backdrop-custom,.si-pop{display:none !important;}
 }
 </style>
+<style>
+/* sales-invoice header look */
+.topbar,.ctrl-drawer,.ctrl-overlay,.bnav,.qa-sheet{--primary:#473c97;--primary-dark:#3a3080;--primary-light:#f1effb;--bg:#f7f7fc;--text:#1f1d3d;--muted:#6c6f8a;--border:#e9e8f4;}
+.topbar{padding:8px 18px;}
+.topbar .icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid #e9e8f4;font-size:14px;color:#473c97;background:#fff;}
+.topbar .icon-btn:hover{background:#f1effb;border-color:#e9e8f4;color:#473c97;}
+.topbar .ctrl-btn{background:#f1effb;border-color:transparent;}
+.notif-dot{background:#f76600;top:8px;right:9px;width:7px;height:7px;border:1.5px solid #fff;}
+.topbar .phone-btn{height:36px;padding:0 12px;border-radius:10px;background:#f1effb;color:#473c97;font-size:13px;font-weight:500;}
+.topbar .avatar{width:38px;height:38px;border-radius:10px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#5a4fc0,#3a3080);border:2px solid #f9a24f;color:#fff;}
+.dropdown-panel{border-radius:14px;border:1px solid #e9e8f4;box-shadow:0 12px 32px rgba(71,60,151,.15);top:44px;}
+.dropdown-panel a,.dropdown-panel .dd-item{font-size:12.5px;padding:9px 14px;}
+@media(max-width:768px){
+  .topbar{padding:8px 10px;gap:6px;}
+  .topbar .icon-btn{width:38px;height:38px;}
+  .topbar .phone-btn{height:38px;padding:0 10px;gap:5px;}
+  .topbar .phone-text{display:none;}
+  .topbar .avatar{width:40px;height:40px;}
+}
+@media(max-width:480px){.topbar{padding:8px;}.topbar .icon-btn{width:34px;height:34px;}.topbar .phone-btn{height:34px;padding:0 8px;}.topbar .avatar{width:36px;height:36px;}}
+</style>
 </head>
 <body>
 <div class="overlay-bg" id="overlayBg"></div>
@@ -1415,7 +1436,7 @@ document.getElementById('pdfBtn').addEventListener('click', function(){
         vals[3].textContent = ths.filter(isVisible).length;
       }
       content.insertBefore(kpiWrap, content.firstChild);
-      content.insertBefore(hero, content.firstChild);
+      content.insertBefore(hero, content.firstChild); var fb=document.getElementById('bsFilterBar'); if(fb) content.insertBefore(fb, kpiWrap);
       update();
       if(tbody && window.MutationObserver){
         new MutationObserver(update).observe(tbody, {childList:true, subtree:true, attributes:true, attributeFilter:['style','class','checked','data-status']});
