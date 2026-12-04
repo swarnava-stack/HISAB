@@ -186,7 +186,7 @@ a{text-decoration:none;color:inherit;} button{font-family:inherit;cursor:pointer
 
 
 
-.sv-wrap{overflow:auto;max-height:calc(100vh - 140px);min-height:320px;scrollbar-width:thin;scrollbar-color:#cfc8ea transparent;}
+.sv-wrap{overflow:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);min-height:220px;scrollbar-width:thin;scrollbar-color:#cfc8ea transparent;}
 
 
 table.sv{border-collapse:separate;border-spacing:0;width:100%;}
@@ -266,7 +266,8 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
   .sv-field,.sv-field select,.sv-field input{width:100%;min-width:0;}
   .sv-right{width:100%;margin-left:0;flex-wrap:nowrap;} .sv-btn{flex:1;justify-content:center;min-width:0;padding:0 8px;}
 
-  .sv-wrap{max-height:none;min-height:0;}
+  /* phone: keep the table as its own scroll panel so the green header row can pin */
+  .sv-wrap{max-height:calc(100dvh - 90px);max-height:calc(100vh - 90px);min-height:0;}
   .sv th,.sv td{padding:0 10px;}
   .sv td.p,.sv thead th.p{min-width:150px;max-width:150px;left:52px;}
   .sv td.p .ic{display:none;}
@@ -336,6 +337,15 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
 .topbar .avatar{width:38px;height:38px;border-radius:10px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#5a4fc0,#3a3080);border:2px solid #f9a24f;color:#fff;}
 .topbar .support-btn{height:36px;padding:0 14px;border-radius:10px;background:#3b6fe0;color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;border:none;white-space:nowrap;}
 .topbar .support-btn:hover{background:#2f59b8;color:#fff;}
+/* Controls (sliders) button is visible in the compact mobile header too */
+@media(max-width:768px){
+  .topbar .rbar-toggle{display:flex;width:38px;height:38px;}
+  .topbar .support-btn{height:38px;padding:0 11px;}
+  .topbar .support-btn .support-text{display:none;}
+}
+@media(max-width:480px){
+  .topbar .support-btn{height:34px;padding:0 9px;}
+}
 .dropdown-panel{border-radius:14px;border:1px solid #e9e8f4;box-shadow:0 12px 32px rgba(71,60,151,.15);top:44px;}
 @media(max-width:768px){
   .topbar{padding:8px 10px;gap:8px;}
@@ -391,6 +401,9 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
 .sx .sv-wrap{background:#fff;border:1px solid var(--x-border);border-bottom:none;border-radius:12px 12px 0 0;box-shadow:var(--x-shadow);}
 .sx .sv th,.sx .sv td{padding:0 10px;height:40px;font-size:11px;border-bottom:1px solid #eeebf8;}
 .sx .sv thead th{height:36px;background:linear-gradient(180deg,#0d817c,#0a706c);color:#fff;font-size:11px;font-weight:700;border-left:none;border-right:none;}
+/* keep the green header row pinned while the table body scrolls */
+.sx .sv thead tr:first-child th{position:sticky;top:0;z-index:6;}
+.sx .sv thead tr:first-child th.sn{z-index:10;}
 .sx .sv td{border-right:none;}
 .sx .sv thead th:hover{background:linear-gradient(180deg,#0f8c86,#0a7773);}
 .sx .sv thead th i.s{color:#fff;}.sx .sv thead th.asc i.s,.sx .sv thead th.desc i.s{color:#fff;}
@@ -406,7 +419,7 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
 }
 /* header cell must sit above every body cell (incl. sticky td.sn) */
 .sx .sv thead th.sn,.sv thead th.sn{
-  position:sticky;left:0;top:0;z-index:9;width:86px;min-width:86px;max-width:86px;
+  position:sticky;left:0;top:0;z-index:10;width:86px;min-width:86px;max-width:86px;
   padding:0 6px;text-align:center;font-weight:700;box-shadow:none;
   background:linear-gradient(180deg,#0d817c,#0a706c);color:#fff;
 }
@@ -534,7 +547,7 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
       <div class="sv-stat" style="--c:#3b78e7"><span class="si"><i class="fa-solid fa-receipt"></i></span><div><span class="l">Vouchers shown</span><b id="stN">0</b></div></div>
       <div class="sv-stat" style="--c:#6d5bd0"><span class="si"><i class="fa-solid fa-arrow-down-long"></i></span><div><span class="l">Total Debit</span><b id="stD">&#8377;0.00</b></div></div>
       <div class="sv-stat" style="--c:#12945a"><span class="si"><i class="fa-solid fa-arrow-up-long"></i></span><div><span class="l">Total Credit</span><b id="stC">&#8377;0.00</b></div></div>
-      <div class="sv-stat" style="--c:#f58a3c"><span class="si"><i class="fa-solid fa-scale-balanced"></i></span><div><span class="l">Net Balance</span><b id="stB">&#8377;0.00</b></div></div>
+      <div class="sv-stat" style="--c:#12945a"><span class="si"><i class="fa-solid fa-scale-balanced"></i></span><div><span class="l">Total</span><b id="stB">&#8377;0.00</b></div></div>
     </div>
 
     <div class="sv-card">
@@ -545,10 +558,7 @@ table.sv{border-collapse:separate;border-spacing:0;width:100%;}
             <th class="sn">Serial Number</th>
             <?php foreach($cols as $c): ?><th data-k="<?php echo $c[0]; ?>" class="<?php echo $c[2]==='n'?'r':''; ?>"><?php echo $c[1]; ?> <i class="fa-solid fa-sort s"></i></th><?php endforeach; ?>
           </tr>
-          <tr class="sr">
-            <th class="sn"></th>
-            <?php foreach($cols as $c): ?><th data-k="<?php echo $c[0]; ?>" class="<?php echo $c[2]==='n'?'r':''; ?>"><input type="search" class="cs" data-fk="<?php echo $c[0]; ?>" placeholder="Search" autocomplete="off" aria-label="Search <?php echo $c[1]; ?>"></th><?php endforeach; ?>
-          </tr></thead>
+          </thead>
           <tbody id="svBody">
             <?php foreach($rows as $r): $sc=((float)$r['debit'])<0?'exp':(((float)$r['credit'])>0?'soon':''); ?>
             <tr class="<?php echo $sc; ?>" data-date="<?php echo $r['date']; ?>" data-vtype="<?php echo htmlspecialchars($r['vtype']); ?>" data-s="<?php echo htmlspecialchars(strtolower($r['date'].' '.$r['party'].' '.$r['vtype'].' '.$r['vno'].' '.$r['narration'].' '.$r['created'])); ?>">
@@ -731,13 +741,13 @@ document.addEventListener('click',function(){ document.querySelectorAll('.dropdo
 (function(){
   var topbar=document.querySelector('.topbar'), right=document.querySelector('.topbar-right'), left=document.querySelector('.topbar-left');
   if(!topbar||!right) return;
-  var tg=document.createElement('button'); tg.type='button'; tg.className='icon-btn rbar-toggle'; tg.id='rbarToggle'; tg.setAttribute('aria-label','Open controls'); tg.innerHTML='<i class="fa-solid fa-sliders"></i>';
-  topbar.appendChild(tg);
+  
+
   var head=document.createElement('div'); head.className='rbar-head'; head.innerHTML='<span>Controls</span><button type="button" class="icon-btn" id="rbarClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>';
   right.insertBefore(head,right.firstChild);
   function openR(){ document.body.classList.add('rbar-open'); overlay.classList.add('show'); }
   function closeR(){ document.body.classList.remove('rbar-open'); if(!(sidebar&&sidebar.classList.contains('mobile-open'))) overlay.classList.remove('show'); }
-  tg.addEventListener('click',function(e){e.stopPropagation();openR();});
+  
   $('rbarClose').addEventListener('click',closeR);
   overlay.addEventListener('click',closeR);
   var cs=left?(left.querySelector('.company-select')||(left.querySelector('select')?left.querySelector('select').parentElement:null)):null;
@@ -752,24 +762,7 @@ document.addEventListener('click',function(){ document.querySelectorAll('.dropdo
   place(); mq.addEventListener('change',place);
 })();
 
-/* Mobile: profile avatar moves into the drawer header */
-(function(){
-  var right=document.querySelector('.topbar-right'); if(!right) return;
-  var head=right.querySelector('.rbar-head'); if(!head) return;
-  var pb=$('profileBtn');
-  var pw=(pb&&pb.closest('.profile-wrap'))||document.querySelector('.topbar .profile-wrap');
-  if(!pw){ var av=document.querySelector('.topbar .avatar'); pw=av?(av.closest('.profile-wrap')||av):null; }
-  if(!pw||!pw.parentNode) return;
-  var mark=document.createComment('profile'); pw.parentNode.insertBefore(mark,pw);
-  var avEl=pw.classList.contains('avatar')?pw:pw.querySelector('.avatar');
-  var avOrig=avEl?avEl.innerHTML:'';
-  var mq=window.matchMedia('(max-width:768px)');
-  function place(){
-    if(mq.matches){ head.insertBefore(pw,head.firstChild); if(avEl) avEl.innerHTML='<i class="fa-solid fa-user"></i>'; }
-    else { mark.parentNode.insertBefore(pw,mark.nextSibling); if(avEl) avEl.innerHTML=avOrig; }
-  }
-  place(); mq.addEventListener('change',place);
-})();
+
 
 /* Mobile: eye / search / bell / call stay beside the title */
 (function(){
@@ -780,7 +773,10 @@ document.addEventListener('click',function(){ document.querySelectorAll('.dropdo
   var list=[ $('eyeToggle')?top($('eyeToggle')):null,
              ic?top(ic):null,
              $('notifBtn')?($('notifBtn').closest('.notif-wrap')||top($('notifBtn'))):null,
-             $('phoneBtn')?($('phoneBtn').closest('.phone-wrap')||top($('phoneBtn'))):null ].filter(Boolean);
+             $('supportBtn')?top($('supportBtn')):null,
+             $('phoneBtn')?($('phoneBtn').closest('.phone-wrap')||top($('phoneBtn'))):null,
+             $('profileBtn')?($('profileBtn').closest('.profile-wrap')||top($('profileBtn'))):null,
+             $('ctrlBtn')?top($('ctrlBtn')):null ].filter(Boolean);
   var box=document.createElement('div'); box.className='topbar-actions';
   var tg=$('rbarToggle'); topbar.insertBefore(box,tg||null);
   var marks=list.map(function(el){ var m=document.createComment('a'); el.parentNode.insertBefore(m,el); return m; });
